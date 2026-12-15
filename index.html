@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Service Request</title>
+    <script>
+        // Set the theme before the page paints to avoid a flash.
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem("studentHelpDeskTheme"); } catch (e) {}
+            if (theme !== "dark" && theme !== "light") {
+                theme = window.matchMedia
+                    && matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark" : "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Student Help Desk</h1>
+        <p>Report and track computer laboratory problems</p>
+        <div class="header-tools">
+            <div id="weather" class="weather" role="status" aria-live="polite"></div>
+            <button type="button" id="themeToggle" class="theme-toggle"
+                    aria-label="Switch to dark mode" title="Switch to dark mode">
+                <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+                </svg>
+                <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Submit a Service Request</h2>
+            <p>Complete the form to report a technical problem.</p>
+
+            <form id="requestForm">
+                <label for="studentName">Student Name *</label>
+                <input type="text" id="studentName"
+                       maxlength="80" required>
+
+                <label for="category">Problem Category *</label>
+                <select id="category" required>
+                    <option value="">Select a category</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                    <option value="Network">Network</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="priority">Priority *</label>
+                <select id="priority" required>
+                    <option value="">Select priority</option>
+                    <option value="Low">Low</option>
+                    <option value="Normal">Normal</option>
+                    <option value="High">High</option>
+                </select>
+
+                <label for="location">Laboratory Location *</label>
+                <input type="text" id="location"
+                       maxlength="100" required
+                       placeholder="e.g., Computer Laboratory 1">
+
+                <label for="description">Problem Description *</label>
+                <textarea id="description" rows="4"
+                          maxlength="1000" required
+                          placeholder="Describe the technical problem"></textarea>
+
+                <button type="submit">Submit Request</button>
+                <button type="reset" class="secondary">Clear Form</button>
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card">
+            <h2>Submitted Requests</h2>
+            <p>Requests saved in this browser will appear below.</p>
+
+            <div class="toolbar">
+                <div>
+                    <label for="searchInput">Search</label>
+                    <input type="search" id="searchInput"
+                           placeholder="Reference number or category">
+                </div>
+                <div>
+                    <label for="statusFilter">Status</label>
+                    <select id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+            </div>
+            <p id="resultCount" role="status" aria-live="polite"></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reference No.</th>
+                            <th>Student</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requestList"></tbody>
+                </table>
+            </div>
+
+            <div id="details" class="details" tabindex="-1" hidden>
+                <h3>Request Details</h3>
+                <dl>
+                    <dt>Reference No.</dt><dd id="detailReference"></dd>
+                    <dt>Student</dt><dd id="detailStudent"></dd>
+                    
+                    <dt>Location</dt><dd id="detailLocation"></dd>
+                    <dt>Submitted</dt><dd id="detailDate"></dd>
+                    <dt>Description</dt><dd id="detailDescription"></dd>
+                    <dt>Weather when submitted</dt><dd id="detailWeather"></dd>
+                    <dt>Status</dt>
+                    <dd>
+                        <select id="detailStatus" aria-label="Update request status">
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </dd>
+                </dl>
+                <button type="button" class="secondary" id="closeDetails">Close</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>BSIT Laboratory 4 | Student Help Desk Prototype</p>
+    </footer>
+
+</body>
+</html>
